@@ -143,7 +143,24 @@
     </Manifest>
   </ItemDefinitionGroup>
 
-  <ItemGroup></ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="PartieB\Puzzle.h" />
+    <ClCompile Include="PartieB\Puzzle.cpp" />
+    <ClInclude Include="PartieB\Sablier.h" />
+    <ClCompile Include="PartieB\Sablier.cpp" />
+    <ClInclude Include="PartieB\Salle.h" />
+    <ClCompile Include="PartieB\Salle.cpp" />
+    <ClInclude Include="PartieB\Question.h" />
+    <ClCompile Include="PartieB\Question.cpp" />
+    <ClInclude Include="PartieB\Bombe.h" />
+    <ClCompile Include="PartieB\Bombe.cpp" />
+    <ClInclude Include="PartieB\Salle1.h" />
+    <ClCompile Include="PartieB\Salle1.cpp" />
+    <ClInclude Include="PartieB\Salle2.h" />
+    <ClCompile Include="PartieB\Salle2.cpp" />
+    <ClInclude Include="PartieB\Salle3.h" />
+    <ClCompile Include="PartieB\Salle3.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
