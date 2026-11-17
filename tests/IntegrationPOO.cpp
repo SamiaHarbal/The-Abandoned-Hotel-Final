@@ -1,4 +1,9 @@
-﻿#include "DemoJeuPOO.h"
+﻿#include "raylib.h"
+static bool toucheR = false;
+static bool toucheTest(int key) { return key == KEY_R && toucheR; }
+#define IsKeyPressed toucheTest
+#include "DemoJeuPOO.h"
+#undef IsKeyPressed
 #include <cstdlib>
 #include <iostream>
 
@@ -68,16 +73,7 @@ int main() {
     jeu.commencer();
     VERIFIER(!jeu.etat.victoire && !jeu.etat.cleRecuperee && !jeu.indiceDejaReussi);
     VERIFIER(jeu.etat.piecesTrouvees == 0 && jeu.etat.secondesRestantes == 180);
-    jeu.salle1.actualiserTemps(180);
-    collecter(jeu);
-    jeu.action({TypeAction::OuvrirPorte});
-    VERIFIER(!jeu.etat.bonusSalle1);
-    jeu.action({TypeAction::FouillerCoffre});
-    VERIFIER(jeu.etat.coffreOuvert);
-    jeu.salle2.actualiserTemps(140);
-    repondre(jeu, TypeAction::ResoudreEnigme, 2);
-    jeu.action({TypeAction::OuvrirPorte});
-    VERIFIER(!jeu.etat.bonusSalle2 && jeu.etat.salle == SalleId::SousSol);
+    rejoindreSousSol(jeu);
     // La carte peut etre recuperee avant de desamorcer la bombe.
     jeu.action({TypeAction::RecupererCarte});
     desamorcer(jeu);
@@ -92,6 +88,62 @@ int main() {
     jeu.actualiser(0);
     VERIFIER(jeu.etat.defaite && !jeu.questionOuverte);
     VERIFIER(!jeu.salle3.repondreQuestion(1, "1"));
+
+    for (auto salle : {SalleId::Reception, SalleId::Chambre13, SalleId::SousSol}) {
+        jeu.commencer();
+        jeu.allerVers(salle);
+        jeu.poserQuestion(salle == SalleId::Reception ? TypeAction::DemanderIndice
+            : salle == SalleId::Chambre13 ? TypeAction::ResoudreEnigme : TypeAction::QuestionBombe);
+        jeu.salleActive().actualiserTemps(jeu.salleActive().getTempsRestant() - 0.125f);
+        jeu.actualiser(0.2f);
+        VERIFIER(jeu.etat.defaite && !jeu.etat.victoire && !jeu.questionOuverte);
+        VERIFIER(jeu.etat.secondesRestantes == 0 && jeu.etat.message == "Temps écoulé !");
+        jeu.action({TypeAction::RamasserPiece, 0});
+        jeu.action({TypeAction::FouillerCoffre});
+        jeu.action({TypeAction::RecupererCarte});
+        jeu.action({TypeAction::OuvrirPorte});
+        jeu.repondre(2);
+        jeu.actualiser(0.2f);
+        VERIFIER(jeu.etat.salle == salle && jeu.etat.piecesTrouvees == 0);
+        VERIFIER(!jeu.etat.coffreOuvert && !jeu.etat.carteRecuperee);
+        VERIFIER(!jeu.etat.enigmeSalle2Resolue && jeu.etat.questionsReussies == 0);
+        VERIFIER(jeu.etat.secondesRestantes == 0 && jeu.etat.message == "Temps écoulé !");
+        toucheR = true;
+        jeu.actualiser(0);
+        toucheR = false;
+        VERIFIER(!jeu.etat.defaite && !jeu.etat.victoire && !jeu.questionOuverte);
+        VERIFIER(jeu.question.source == TypeAction::Aucune);
+        VERIFIER(jeu.etat.salle == SalleId::Reception && jeu.etat.secondesRestantes == 180);
+        VERIFIER(jeu.salle2.getTempsRestant() == 140 && jeu.salle3.getTempsRestant() == 180);
+    }
+    // Penalite fatale : defaite immediate sans image supplementaire.
+    jeu.commencer();
+    jeu.salle1.actualiserTemps(175);
+    repondre(jeu, TypeAction::DemanderIndice, 1);
+    VERIFIER(jeu.etat.defaite && jeu.etat.secondesRestantes == 0 && !jeu.questionOuverte);
+    // Une action directe a zero ne permet pas de changer de salle.
+    jeu.commencer();
+    collecter(jeu);
+    jeu.salle1.actualiserTemps(180);
+    jeu.action({TypeAction::OuvrirPorte});
+    VERIFIER(jeu.etat.defaite && jeu.etat.salle == SalleId::Reception);
+    toucheR = true;
+    jeu.actualiser(0);
+    toucheR = false;
+    VERIFIER(!jeu.etat.cleVisible && !jeu.etat.cleRecuperee && jeu.etat.piecesTrouvees == 0);
+    for (bool piece : jeu.etat.piecesRecuperees) VERIFIER(!piece);
+    VERIFIER(!jeu.indiceDejaReussi && !jeu.etat.bonusSalle1 && !jeu.etat.bonusSalle2);
+    rejoindreSousSol(jeu);
+    desamorcer(jeu);
+    jeu.action({TypeAction::RecupererCarte});
+    jeu.action({TypeAction::OuvrirPorte});
+    VERIFIER(jeu.etat.victoire);
+    jeu.actualiser(0.2f);
+    VERIFIER(jeu.etat.victoire && !jeu.etat.defaite);
+    toucheR = true;
+    jeu.actualiser(0);
+    toucheR = false;
+    VERIFIER(!jeu.etat.victoire && !jeu.etat.bombeDesamorcee && !jeu.etat.carteRecuperee);
 
     // Les interfaces initiales des classes restent utilisables.
     Salle2 originale(false, 420);

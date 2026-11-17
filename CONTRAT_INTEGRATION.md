@@ -60,9 +60,10 @@ comme avant, et non a la simple collecte de la cle.
 Sablier garde son API chrono et propose un mode par images pour les demonstrations :
 Salle::actualiserTemps transmet le dt borne a 0,2 seconde, y compris pendant les
 questions. Le chronometre n'est calcule qu'a cet endroit. Les durees sont 180, 140,
-180 secondes et une mauvaise reponse a l'indice retire 10 secondes. Les deux premieres
-salles restent jouables a zero sans bonus ; la troisieme impose de sortir avant zero,
-meme apres desamorcage. R reconstruit les trois modeles.
+180 secondes et une mauvaise reponse a l'indice retire 10 secondes. Les trois salles declenchent GAME OVER a zero, y compris pendant une question
+ou apres une penalite. Les deplacements et interactions sont bloques apres la defaite.
+La troisieme impose de sortir avant zero, meme apres desamorcage.
+R reconstruit les trois modeles et reinitialise la question affichee.
 
 Pour compiler localement avec la raylib deja presente dans le projet :
 

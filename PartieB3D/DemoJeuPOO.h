@@ -61,8 +61,18 @@ struct Demo {
         synchroniser();
         indiceDejaReussi = false;
         questionOuverte = false;
+        question = QuestionTest{};
         vue.bloquerInteractions(false);
         vue.entrerDansSalle(SalleId::Reception);
+    }
+    bool verifierTempsEcoule() {
+        if (etat.victoire || !salleActive().tempsEcoule()) return false;
+        synchroniser();
+        etat.defaite = true;
+        etat.message = "Temps écoulé !";
+        questionOuverte = false;
+        vue.bloquerInteractions(true);
+        return true;
     }
     void allerVers(SalleId salle) {
         etat.salle = salle;
@@ -94,7 +104,7 @@ struct Demo {
         vue.bloquerInteractions(true);
     }
     void repondre(int choix) {
-        if (!questionOuverte) return;
+        if (etat.victoire || etat.defaite || verifierTempsEcoule() || !questionOuverte) return;
         const TypeAction source = question.source;
         bool correct = false;
         const std::string reponse = std::to_string(choix);
@@ -132,8 +142,10 @@ struct Demo {
                 etat.message = "Mauvaise reponse. Le compteur continue, reessayez.";
             }
         }
+        verifierTempsEcoule();
     }
     void action(Action3D a) {
+        if (etat.victoire || etat.defaite || verifierTempsEcoule()) return;
         switch (a.type) {
         case TypeAction::RamasserPiece:
             if (etat.salle == SalleId::Reception && salle1.ramasserPiece(a.indice + 1)) {
@@ -196,8 +208,7 @@ struct Demo {
                     etat.message = "Salle 3 : desamorcez le defi fictif, trouvez la carte, sortez !";
                 }
             } else {
-                if (salleActive().tempsEcoule()) { etat.defaite = true; etat.message = "Temps ecoule !"; }
-                else if (!salle3.peutTerminer())
+                if (!salle3.peutTerminer())
                     etat.message = "Sortie impossible : bombe desamorcee ET carte necessaires.";
                 else if (salle3.sortir()) { etat.victoire = true; etat.message = "Vous avez quitte The Abandoned Hotel !"; }
             }
@@ -212,13 +223,7 @@ struct Demo {
         salleActive().actualiserTemps(std::min(dt, 0.2f));
         salle3.actualiserEtat();
         synchroniser();
-        if (etat.salle == SalleId::SousSol && salleActive().tempsEcoule()) {
-            etat.defaite = true;
-            etat.message = "Explosion fictive : temps termine !";
-            questionOuverte = false;
-            vue.bloquerInteractions(true);
-            return;
-        }
+        if (verifierTempsEcoule()) return;
         if (questionOuverte) {
             int reponse = 0;
             if (IsKeyPressed(KEY_ONE) || IsKeyPressed(KEY_KP_1)) reponse = 1;
