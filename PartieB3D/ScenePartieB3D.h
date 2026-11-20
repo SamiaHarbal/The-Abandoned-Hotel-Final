@@ -71,8 +71,8 @@ private:
     bool cibleValide_ = false;
 
     void deplacerCamera(float dt);
-    void choisirCible(const EtatAffichage& etat);
-    void dessinerPiece(const EtatAffichage& etat) const;
+    void choisirCible(const EtatAffichage& etat, const Camera3D& camera);
+    void dessinerPiece(const EtatAffichage& etat, const Camera3D& camera) const;
     void dessinerObjets(const EtatAffichage& etat) const;
     void dessinerInterface(const EtatAffichage& etat) const;
     void ajouterObjets(const EtatAffichage& etat, std::array<Objet3D, 10>& objets, int& taille) const;
@@ -83,6 +83,8 @@ public:
     void bloquerInteractions(bool bloquer);
     void actualiser(float dt, const EtatAffichage& etat);
     void dessiner(const EtatAffichage& etat) const;
+    void actualiser(const EtatAffichage& etat, const Camera3D& camera, bool interagir);
+    void dessiner(const EtatAffichage& etat, const Camera3D& camera) const;
     Action3D prendreAction();
     void libererSouris();
     void libererRessources();

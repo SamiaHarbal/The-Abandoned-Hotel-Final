@@ -8,8 +8,7 @@
 
 // Adaptateur commun aux demonstrations native et Web.
 // EtatAffichage reste la structure de lecture du contrat de la Partie A.
-namespace {
-using namespace hotel3d;
+namespace hotel3d {
 
 struct QuestionTest {
     std::string enonce;
@@ -44,8 +43,10 @@ struct Demo {
     bool questionOuverte = false;
     QuestionTest question{};
     bool indiceDejaReussi = false;
+    bool controlesDemo_ = true;
 
-    void commencer() {
+    void commencer(bool controlesDemo = true) {
+        controlesDemo_ = controlesDemo;
         etat = EtatAffichage{};
         etat.message = "Salle 1 : trouvez les 5 pieces du puzzle.";
         salle1 = Salle1(180);
@@ -63,7 +64,7 @@ struct Demo {
         questionOuverte = false;
         question = QuestionTest{};
         vue.bloquerInteractions(false);
-        vue.entrerDansSalle(SalleId::Reception);
+        if (controlesDemo_) vue.entrerDansSalle(SalleId::Reception);
     }
     bool verifierTempsEcoule() {
         if (etat.victoire || !salleActive().tempsEcoule()) return false;
@@ -78,7 +79,7 @@ struct Demo {
         etat.salle = salle;
         salleActive().demarrer();
         synchroniser();
-        vue.entrerDansSalle(salle);
+        if (controlesDemo_) vue.entrerDansSalle(salle);
     }
     void poserQuestion(TypeAction type) {
         if (type == TypeAction::DemanderIndice) {
@@ -216,14 +217,17 @@ struct Demo {
         default: break;
         }
     }
-    void actualiser(float dt) {
-        if (IsKeyPressed(KEY_R)) { commencer(); return; }
-        if (etat.victoire || etat.defaite) return;
+    bool avancerTemps(float dt) {
+        if (etat.victoire || etat.defaite) return false;
         // Le temps reste actif pendant les questions, comme dans le jeu final.
         salleActive().actualiserTemps(std::min(dt, 0.2f));
         salle3.actualiserEtat();
         synchroniser();
-        if (verifierTempsEcoule()) return;
+        return !verifierTempsEcoule();
+    }
+    void actualiser(float dt) {
+        if (IsKeyPressed(KEY_R)) { commencer(); return; }
+        if (!avancerTemps(dt)) return;
         if (questionOuverte) {
             int reponse = 0;
             if (IsKeyPressed(KEY_ONE) || IsKeyPressed(KEY_KP_1)) reponse = 1;
@@ -248,8 +252,7 @@ struct Demo {
             DrawText(question.choix[i], bx+33, by+111+i*34, 21, LIGHTGRAY);
         DrawText("Appuyez sur 1, 2 ou 3 pour repondre.", bx+24, by+252, 18, Color{202, 230, 226, 255});
     }
-    void dessiner() const {
-        vue.dessiner(etat);
+    void dessinerEtat() const {
         if (questionOuverte) dessinerQuestion();
         if (etat.victoire || etat.defaite) {
             const int w = GetScreenWidth(), h = GetScreenHeight();
@@ -257,11 +260,18 @@ struct Demo {
             DrawText(etat.victoire ? "VICTOIRE !" : "GAME OVER",
                      w/2-155, h/2-55, 44, etat.victoire ? GREEN : RED);
             DrawText(etat.message.c_str(), w/2-265, h/2+16, 20, RAYWHITE);
-            DrawText("R : recommencer la demo", w/2-155, h/2+65, 20, LIGHTGRAY);
+            DrawText("R : recommencer", w/2-155, h/2+65, 20, LIGHTGRAY);
         }
+    }
+    void dessiner() const {
+        vue.dessiner(etat);
+        dessinerEtat();
         DrawText("DEMO INDEPENDANTE - R pour recommencer", 24, 140, 14,
                  Color{181, 192, 197, 255});
     }
 };
 } // namespace
 
+using hotel3d::Demo;
+using hotel3d::SalleId;
+using hotel3d::TypeAction;

@@ -126,19 +126,24 @@ void ScenePartieB3D::ajouterObjets(const EtatAffichage& etat,
     ajouter(TypeAction::OuvrirPorte, -1, V(0.0f, 1.0f, -7.65f), "Porte de sortie", C(162, 128, 94));
 }
 
-void ScenePartieB3D::choisirCible(const EtatAffichage& etat) {
+void ScenePartieB3D::choisirCible(const EtatAffichage& etat, const Camera3D& camera) {
+    const float vx = camera.target.x - camera.position.x;
+    const float vz = camera.target.z - camera.position.z;
+    const float longueur = std::hypot(vx, vz);
     std::array<Objet3D, 10> objets{};
     int taille = 0;
     ajouterObjets(etat, objets, taille);
     cibleValide_ = false;
+    prochaineAction_ = {};
+    if (longueur < 0.001f) return;
     float meilleurScore = -1.0f;
     for (int i = 0; i < taille; ++i) {
         const Objet3D& objet = objets[i];
-        const float distance = distanceXZ(camera_.position, objet.position);
+        const float distance = distanceXZ(camera.position, objet.position);
         if (distance > 2.55f || distance < 0.001f) continue;
-        const float dx = (objet.position.x - camera_.position.x)/distance;
-        const float dz = (objet.position.z - camera_.position.z)/distance;
-        const float versObjet = dx*std::sin(orientation_) - dz*std::cos(orientation_);
+        const float dx = (objet.position.x - camera.position.x)/distance;
+        const float dz = (objet.position.z - camera.position.z)/distance;
+        const float versObjet = (dx*vx + dz*vz) / longueur;
         if (versObjet < 0.35f) continue;
         const float score = versObjet - distance*0.08f;
         if (score > meilleurScore) {
@@ -154,15 +159,20 @@ void ScenePartieB3D::choisirCible(const EtatAffichage& etat) {
 
 void ScenePartieB3D::actualiser(float dt, const EtatAffichage& etat) {
     if (etat.salle != salleAffichee_) entrerDansSalle(etat.salle);
+    if (!interactionBloquee_ && !etat.victoire && !etat.defaite)
+        deplacerCamera(std::clamp(dt, 0.0f, 0.08f));
+    actualiser(etat, camera_, IsKeyPressed(KEY_E) && sourisCapturee_);
+}
+
+void ScenePartieB3D::actualiser(const EtatAffichage& etat, const Camera3D& camera, bool interagir) {
+    if (etat.salle == SalleId::Reception) reception_.load();
     if (interactionBloquee_ || etat.victoire || etat.defaite) {
         cibleValide_ = false;
         prochaineAction_ = {};
         return;
     }
-    if (etat.salle == SalleId::Reception) reception_.load();
-    deplacerCamera(std::clamp(dt, 0.0f, 0.08f));
-    choisirCible(etat);
-    if (!IsKeyPressed(KEY_E) || !sourisCapturee_) prochaineAction_ = {};
+    choisirCible(etat, camera);
+    if (!interagir) prochaineAction_ = {};
 }
 
 Action3D ScenePartieB3D::prendreAction() {
@@ -171,8 +181,8 @@ Action3D ScenePartieB3D::prendreAction() {
     return resultat;
 }
 
-void ScenePartieB3D::dessinerPiece(const EtatAffichage& etat) const {
-    if (etat.salle == SalleId::Reception) { reception_.draw(camera_.position); return; }
+void ScenePartieB3D::dessinerPiece(const EtatAffichage& etat, const Camera3D& camera) const {
+    if (etat.salle == SalleId::Reception) { reception_.draw(camera.position); return; }
     if (etat.salle == SalleId::Chambre13) { dessinerChambre13Decor(); return; }
     if (etat.salle == SalleId::SousSol) { dessinerSousSolDecor(); return; }
     Color mur = C(63, 70, 77);
@@ -302,9 +312,13 @@ void ScenePartieB3D::dessinerInterface(const EtatAffichage& etat) const {
 }
 
 void ScenePartieB3D::dessiner(const EtatAffichage& etat) const {
+    dessiner(etat, camera_);
+}
+
+void ScenePartieB3D::dessiner(const EtatAffichage& etat, const Camera3D& camera) const {
     ClearBackground(C(16, 21, 28));
-    BeginMode3D(camera_);
-    dessinerPiece(etat);
+    BeginMode3D(camera);
+    dessinerPiece(etat, camera);
     dessinerObjets(etat);
     EndMode3D();
     dessinerInterface(etat);

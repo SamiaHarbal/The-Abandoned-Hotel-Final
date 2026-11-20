@@ -35,16 +35,27 @@ target_link_libraries(PartieB3D PUBLIC raylib ClassesPOO)
 # dans le projet principal de votre binome.
 add_executable(DemoPartieB3D PartieB3D/DemoPartieB3D.cpp)
 target_link_libraries(DemoPartieB3D PRIVATE PartieB3D)
-add_custom_command(TARGET DemoPartieB3D POST_BUILD
+add_executable(TheAbandonedHotel
+    "The Abondoned Hotel/main.cpp"
+    "The Abondoned Hotel/Jeu.cpp"
+    "The Abondoned Hotel/Joueur.cpp"
+    "The Abondoned Hotel/Interface.cpp"
+    "The Abondoned Hotel/ObjetInteractif.cpp")
+target_link_libraries(TheAbandonedHotel PRIVATE PartieB3D)
+
+foreach(target IN ITEMS DemoPartieB3D TheAbandonedHotel)
+    add_custom_command(TARGET ${target} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/assets/reception/shaders"
-        "$<TARGET_FILE_DIR:DemoPartieB3D>/assets/reception/shaders"
-    VERBATIM)
+        "$<TARGET_FILE_DIR:${target}>/assets/reception/shaders"
+        VERBATIM)
+endforeach()
 
 if(MSVC)
     target_compile_options(ClassesPOO PRIVATE /W3 /utf-8)
     target_compile_options(PartieB3D PRIVATE /W3 /utf-8)
     target_compile_options(DemoPartieB3D PRIVATE /W3 /utf-8)
+    target_compile_options(TheAbandonedHotel PRIVATE /W3 /utf-8)
 endif()
 
 include(CTest)
