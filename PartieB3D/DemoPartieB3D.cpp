@@ -12,6 +12,7 @@ int main() {
         EndDrawing();
     }
     demo.vue.libererSouris();
+    demo.vue.libererRessources();
     CloseWindow();
     return 0;
 }

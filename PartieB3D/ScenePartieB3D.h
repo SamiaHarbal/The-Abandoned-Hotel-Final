@@ -1,6 +1,7 @@
 #pragma once
 
 #include "raylib.h"
+#include "ReceptionDecor.h"
 #include <array>
 #include <string>
 
@@ -57,6 +58,7 @@ private:
         Color couleur;
     };
 
+    ReceptionDecor reception_;
     Camera3D camera_{};
     SalleId salleAffichee_ = SalleId::Reception;
     float orientation_ = 0.0f;
@@ -83,6 +85,7 @@ public:
     void dessiner(const EtatAffichage& etat) const;
     Action3D prendreAction();
     void libererSouris();
+    void libererRessources();
 };
 
 } // namespace hotel3d

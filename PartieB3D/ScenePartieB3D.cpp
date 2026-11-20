@@ -1,9 +1,13 @@
-#include "ScenePartieB3D.h"
+﻿#include "ScenePartieB3D.h"
 
 #include <algorithm>
 #include <cmath>
 
 namespace hotel3d {
+
+void dessinerChambre13Decor();
+void dessinerSousSolDecor();
+
 namespace {
 Vector3 V(float x, float y, float z) { return Vector3{x, y, z}; }
 Color C(unsigned char r, unsigned char g, unsigned char b, unsigned char a = 255) {
@@ -155,6 +159,7 @@ void ScenePartieB3D::actualiser(float dt, const EtatAffichage& etat) {
         prochaineAction_ = {};
         return;
     }
+    if (etat.salle == SalleId::Reception) reception_.load();
     deplacerCamera(std::clamp(dt, 0.0f, 0.08f));
     choisirCible(etat);
     if (!IsKeyPressed(KEY_E) || !sourisCapturee_) prochaineAction_ = {};
@@ -167,6 +172,9 @@ Action3D ScenePartieB3D::prendreAction() {
 }
 
 void ScenePartieB3D::dessinerPiece(const EtatAffichage& etat) const {
+    if (etat.salle == SalleId::Reception) { reception_.draw(camera_.position); return; }
+    if (etat.salle == SalleId::Chambre13) { dessinerChambre13Decor(); return; }
+    if (etat.salle == SalleId::SousSol) { dessinerSousSolDecor(); return; }
     Color mur = C(63, 70, 77);
     Color sol = C(73, 57, 48);
     if (etat.salle == SalleId::Chambre13) { mur = C(65, 57, 73); sol = C(63, 52, 49); }
@@ -222,6 +230,21 @@ void ScenePartieB3D::dessinerObjets(const EtatAffichage& etat) const {
     for (int i = 0; i < taille; ++i) {
         const Objet3D& o = objets[i];
         if (o.action == TypeAction::OuvrirPorte) continue;
+        if (etat.salle == SalleId::Reception) {
+            int kind = o.action == TypeAction::RamasserPiece ? 0 : (o.action == TypeAction::RamasserCle ? 1 : 2);
+            reception_.drawObject(o.position, kind, cibleValide_ && distanceXZ(o.position, positionCible_) < 0.05f);
+            continue;
+        }
+        if (etat.salle == SalleId::Chambre13) {
+            if (o.action == TypeAction::ResoudreEnigme) {
+                DrawCube(o.position, 0.55f, 0.035f, 0.42f, C(185, 172, 126));
+                for (int line = 0; line < 5; ++line)
+                    DrawCube(V(o.position.x, o.position.y + 0.02f, o.position.z - 0.14f + line*0.065f), 0.38f, 0.005f, 0.012f, C(70, 63, 48));
+            }
+            if (cibleValide_ && distanceXZ(o.position, positionCible_) < 0.05f)
+                DrawCubeWires(o.position, 0.92f, 1.0f, 0.92f, C(240, 222, 141));
+            continue;
+        }
         if (o.action == TypeAction::RamasserPiece || o.action == TypeAction::RamasserCle ||
             o.action == TypeAction::RecupererCarte) {
             DrawCube(o.position, 0.48f, 0.23f, 0.48f, o.couleur);
@@ -286,5 +309,7 @@ void ScenePartieB3D::dessiner(const EtatAffichage& etat) const {
     EndMode3D();
     dessinerInterface(etat);
 }
+
+void ScenePartieB3D::libererRessources() { reception_.release(); }
 
 } // namespace hotel3d

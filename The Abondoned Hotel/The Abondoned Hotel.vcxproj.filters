@@ -20,21 +20,58 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="PartieB\Puzzle.h"><Filter>PartieB</Filter></ClInclude>
-    <ClCompile Include="PartieB\Puzzle.cpp"><Filter>PartieB</Filter></ClCompile>
-    <ClInclude Include="PartieB\Sablier.h"><Filter>PartieB</Filter></ClInclude>
-    <ClCompile Include="PartieB\Sablier.cpp"><Filter>PartieB</Filter></ClCompile>
-    <ClInclude Include="PartieB\Salle.h"><Filter>PartieB</Filter></ClInclude>
-    <ClCompile Include="PartieB\Salle.cpp"><Filter>PartieB</Filter></ClCompile>
-    <ClInclude Include="PartieB\Question.h"><Filter>PartieB</Filter></ClInclude>
-    <ClCompile Include="PartieB\Question.cpp"><Filter>PartieB</Filter></ClCompile>
-    <ClInclude Include="PartieB\Bombe.h"><Filter>PartieB</Filter></ClInclude>
-    <ClCompile Include="PartieB\Bombe.cpp"><Filter>PartieB</Filter></ClCompile>
-    <ClInclude Include="PartieB\Salle1.h"><Filter>PartieB</Filter></ClInclude>
-    <ClCompile Include="PartieB\Salle1.cpp"><Filter>PartieB</Filter></ClCompile>
-    <ClInclude Include="PartieB\Salle2.h"><Filter>PartieB</Filter></ClInclude>
-    <ClCompile Include="PartieB\Salle2.cpp"><Filter>PartieB</Filter></ClCompile>
-    <ClInclude Include="PartieB\Salle3.h"><Filter>PartieB</Filter></ClInclude>
-    <ClCompile Include="PartieB\Salle3.cpp"><Filter>PartieB</Filter></ClCompile>
+    <ClInclude Include="PartieB\Puzzle.h">
+      <Filter>PartieB</Filter>
+    </ClInclude>
+    <ClCompile Include="PartieB\Puzzle.cpp">
+      <Filter>PartieB</Filter>
+    </ClCompile>
+    <ClInclude Include="PartieB\Sablier.h">
+      <Filter>PartieB</Filter>
+    </ClInclude>
+    <ClCompile Include="PartieB\Sablier.cpp">
+      <Filter>PartieB</Filter>
+    </ClCompile>
+    <ClInclude Include="PartieB\Salle.h">
+      <Filter>PartieB</Filter>
+    </ClInclude>
+    <ClCompile Include="PartieB\Salle.cpp">
+      <Filter>PartieB</Filter>
+    </ClCompile>
+    <ClInclude Include="PartieB\Question.h">
+      <Filter>PartieB</Filter>
+    </ClInclude>
+    <ClCompile Include="PartieB\Question.cpp">
+      <Filter>PartieB</Filter>
+    </ClCompile>
+    <ClInclude Include="PartieB\Bombe.h">
+      <Filter>PartieB</Filter>
+    </ClInclude>
+    <ClCompile Include="PartieB\Bombe.cpp">
+      <Filter>PartieB</Filter>
+    </ClCompile>
+    <ClInclude Include="PartieB\Salle1.h">
+      <Filter>PartieB</Filter>
+    </ClInclude>
+    <ClCompile Include="PartieB\Salle1.cpp">
+      <Filter>PartieB</Filter>
+    </ClCompile>
+    <ClInclude Include="PartieB\Salle2.h">
+      <Filter>PartieB</Filter>
+    </ClInclude>
+    <ClCompile Include="PartieB\Salle2.cpp">
+      <Filter>PartieB</Filter>
+    </ClCompile>
+    <ClInclude Include="PartieB\Salle3.h">
+      <Filter>PartieB</Filter>
+    </ClInclude>
+    <ClCompile Include="PartieB\Salle3.cpp">
+      <Filter>PartieB</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\PartieB3D\DemoPartieB3D.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

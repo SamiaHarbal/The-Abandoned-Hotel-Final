@@ -23,6 +23,9 @@ add_library(ClassesPOO STATIC
 target_include_directories(ClassesPOO PUBLIC ClassesPOO)
 
 add_library(PartieB3D STATIC
+    PartieB3D/Chambre13Decor.cpp
+    PartieB3D/ReceptionDecor.cpp
+    PartieB3D/SousSolDecor.cpp
     PartieB3D/ScenePartieB3D.cpp
     PartieB3D/ScenePartieB3D.h)
 target_include_directories(PartieB3D PUBLIC PartieB3D)
@@ -32,6 +35,11 @@ target_link_libraries(PartieB3D PUBLIC raylib ClassesPOO)
 # dans le projet principal de votre binome.
 add_executable(DemoPartieB3D PartieB3D/DemoPartieB3D.cpp)
 target_link_libraries(DemoPartieB3D PRIVATE PartieB3D)
+add_custom_command(TARGET DemoPartieB3D POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/reception/shaders"
+        "$<TARGET_FILE_DIR:DemoPartieB3D>/assets/reception/shaders"
+    VERBATIM)
 
 if(MSVC)
     target_compile_options(ClassesPOO PRIVATE /W3 /utf-8)
