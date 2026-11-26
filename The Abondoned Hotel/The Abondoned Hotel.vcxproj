@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -24,6 +24,7 @@
     <ProjectGuid>{2d3257a3-d1d7-4f89-99ca-9ad426c21eb8}</ProjectGuid>
     <RootNamespace>TheAbondonedHotel</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>The Abondoned Hotel-Presentation</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -105,6 +106,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <RaylibBuildDir Condition="'$(RaylibBuildDir)'=='' And !Exists('$(SolutionDir)out\build\partie-b-debug-x64\_deps\raylib-build\raylib\include\raylib.h') And Exists('$(SolutionDir)out\build\integration\_deps\raylib-build\raylib\include\raylib.h')">$(SolutionDir)out\build\integration\_deps\raylib-build\raylib</RaylibBuildDir>
     <RaylibBuildDir Condition="'$(RaylibBuildDir)'==''">$(SolutionDir)out\build\partie-b-debug-x64\_deps\raylib-build\raylib</RaylibBuildDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -183,40 +185,34 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'!='Debug|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\PartieB3D\DemoPartieB3D.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'!='Debug|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClInclude Include="PartieB\Puzzle.h" />
-    <ClCompile Include="PartieB\Puzzle.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClInclude Include="PartieB\Sablier.h" />
-    <ClCompile Include="PartieB\Sablier.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClInclude Include="PartieB\Salle.h" />
-    <ClCompile Include="PartieB\Salle.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClInclude Include="PartieB\Question.h" />
-    <ClCompile Include="PartieB\Question.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClInclude Include="PartieB\Bombe.h" />
-    <ClCompile Include="PartieB\Bombe.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClInclude Include="PartieB\Salle1.h" />
-    <ClCompile Include="PartieB\Salle1.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClInclude Include="PartieB\Salle2.h" />
-    <ClCompile Include="PartieB\Salle2.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClInclude Include="PartieB\Salle3.h" />
-    <ClCompile Include="PartieB\Salle3.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </ClCompile>
+    <ClInclude Include="..\ClassesPOO\Bombe.h" />
+    <ClInclude Include="..\ClassesPOO\Puzzle.h" />
+    <ClInclude Include="..\ClassesPOO\Question.h" />
+    <ClInclude Include="..\ClassesPOO\Sablier.h" />
+    <ClInclude Include="..\ClassesPOO\Salle.h" />
+    <ClInclude Include="..\ClassesPOO\Salle1.h" />
+    <ClInclude Include="..\ClassesPOO\Salle2.h" />
+    <ClInclude Include="..\ClassesPOO\Salle3.h" />
+    <ClInclude Include="..\PartieB3D\Chambre13Decor.h" />
+    <ClInclude Include="..\PartieB3D\DemoJeuPOO.h" />
+    <ClInclude Include="..\PartieB3D\ReceptionDecor.h" />
+    <ClInclude Include="..\PartieB3D\ReceptionMaterials.h" />
+    <ClInclude Include="..\PartieB3D\ScenePartieB3D.h" />
+    <ClInclude Include="..\PartieB3D\SousSolDecor.h" />
+    <ClInclude Include="Interface.h" />
+    <ClInclude Include="Jeu.h" />
+    <ClInclude Include="Joueur.h" />
+    <ClInclude Include="ObjetInteractif.h" />
+    <ClCompile Include="Interface.cpp" />
+    <ClCompile Include="Jeu.cpp" />
+    <ClCompile Include="Joueur.cpp" />
+    <ClCompile Include="ObjetInteractif.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\assets\reception\shaders\reception.vs" />
@@ -224,8 +220,7 @@
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="CopyReceptionShaders" AfterTargets="Build" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <Copy SourceFiles="$(ProjectDir)..\assets\reception\shaders\reception.vs;$(ProjectDir)..\assets\reception\shaders\reception.fs"
-          DestinationFolder="$(TargetDir)assets\reception\shaders" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)..\assets\reception\shaders\reception.vs;$(ProjectDir)..\assets\reception\shaders\reception.fs" DestinationFolder="$(TargetDir)assets\reception\shaders" SkipUnchangedFiles="true" />
   </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

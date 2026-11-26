@@ -13,65 +13,130 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <Filter Include="PartieB">
+    <Filter Include="Décors 3D">
       <UniqueIdentifier>{57329D48-635D-489C-97C3-E7DCC79E8B83}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="PartieB\Puzzle.h">
-      <Filter>PartieB</Filter>
+    <ClInclude Include="..\ClassesPOO\Bombe.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClCompile Include="PartieB\Puzzle.cpp">
-      <Filter>PartieB</Filter>
+    <ClInclude Include="Interface.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Jeu.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Joueur.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjetInteractif.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ClassesPOO\Puzzle.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ClassesPOO\Question.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ClassesPOO\Sablier.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ClassesPOO\Salle.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ClassesPOO\Salle1.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ClassesPOO\Salle2.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ClassesPOO\Salle3.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\ClassesPOO\Bombe.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClInclude Include="PartieB\Sablier.h">
-      <Filter>PartieB</Filter>
-    </ClInclude>
-    <ClCompile Include="PartieB\Sablier.cpp">
-      <Filter>PartieB</Filter>
+    <ClCompile Include="Interface.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClInclude Include="PartieB\Salle.h">
-      <Filter>PartieB</Filter>
-    </ClInclude>
-    <ClCompile Include="PartieB\Salle.cpp">
-      <Filter>PartieB</Filter>
+    <ClCompile Include="Jeu.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClInclude Include="PartieB\Question.h">
-      <Filter>PartieB</Filter>
-    </ClInclude>
-    <ClCompile Include="PartieB\Question.cpp">
-      <Filter>PartieB</Filter>
+    <ClCompile Include="Joueur.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClInclude Include="PartieB\Bombe.h">
-      <Filter>PartieB</Filter>
-    </ClInclude>
-    <ClCompile Include="PartieB\Bombe.cpp">
-      <Filter>PartieB</Filter>
+    <ClCompile Include="main.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClInclude Include="PartieB\Salle1.h">
-      <Filter>PartieB</Filter>
-    </ClInclude>
-    <ClCompile Include="PartieB\Salle1.cpp">
-      <Filter>PartieB</Filter>
+    <ClCompile Include="ObjetInteractif.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClInclude Include="PartieB\Salle2.h">
-      <Filter>PartieB</Filter>
-    </ClInclude>
-    <ClCompile Include="PartieB\Salle2.cpp">
-      <Filter>PartieB</Filter>
+    <ClCompile Include="..\ClassesPOO\Puzzle.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClInclude Include="PartieB\Salle3.h">
-      <Filter>PartieB</Filter>
-    </ClInclude>
-    <ClCompile Include="PartieB\Salle3.cpp">
-      <Filter>PartieB</Filter>
+    <ClCompile Include="..\ClassesPOO\Question.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ClassesPOO\Sablier.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ClassesPOO\Salle.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ClassesPOO\Salle1.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ClassesPOO\Salle2.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ClassesPOO\Salle3.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\PartieB3D\DemoPartieB3D.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="..\PartieB3D\Chambre13Decor.cpp">
+      <Filter>Décors 3D</Filter>
     </ClCompile>
+    <ClInclude Include="..\PartieB3D\Chambre13Decor.h">
+      <Filter>Décors 3D</Filter>
+    </ClInclude>
+    <ClInclude Include="..\PartieB3D\DemoJeuPOO.h">
+      <Filter>Décors 3D</Filter>
+    </ClInclude>
+    <ClCompile Include="..\PartieB3D\DemoPartieB3D.cpp">
+      <Filter>Décors 3D</Filter>
+    </ClCompile>
+    <ClCompile Include="..\PartieB3D\ReceptionDecor.cpp">
+      <Filter>Décors 3D</Filter>
+    </ClCompile>
+    <ClInclude Include="..\PartieB3D\ReceptionDecor.h">
+      <Filter>Décors 3D</Filter>
+    </ClInclude>
+    <ClInclude Include="..\PartieB3D\ReceptionMaterials.h">
+      <Filter>Décors 3D</Filter>
+    </ClInclude>
+    <ClCompile Include="..\PartieB3D\ScenePartieB3D.cpp">
+      <Filter>Décors 3D</Filter>
+    </ClCompile>
+    <ClInclude Include="..\PartieB3D\ScenePartieB3D.h">
+      <Filter>Décors 3D</Filter>
+    </ClInclude>
+    <ClCompile Include="..\PartieB3D\SousSolDecor.cpp">
+      <Filter>Décors 3D</Filter>
+    </ClCompile>
+    <ClInclude Include="..\PartieB3D\SousSolDecor.h">
+      <Filter>Décors 3D</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\assets\reception\shaders\reception.fs">
+      <Filter>Fichiers de ressources</Filter>
+    </None>
+    <None Include="..\assets\reception\shaders\reception.vs">
+      <Filter>Fichiers de ressources</Filter>
+    </None>
   </ItemGroup>
 </Project>
