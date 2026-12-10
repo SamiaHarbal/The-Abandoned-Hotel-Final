@@ -1,58 +1,87 @@
-# The Abandoned Hotel — Prototype Partie B en 3D (raylib)
+# The Abandoned Hotel - Version finale
 
-Ce dossier est une **demonstration 3D autonome**, en C++17, creee pour illustrer les salles et les interactions de la Partie B. **Ce n'est pas encore la version du jeu de votre binome.** Il ne remplace aucune de vos 8 classes POO existantes.
+## Réalisé par
 
-## Ce qui fonctionne dans la demonstration
+- Samia Harbal
+- Mariem Naoumi
 
-- Une reception 3D (Salle 1) avec 5 pieces de puzzle, une question pour un indice, une cle et une porte.
-- Une chambre 13 (Salle 2) avec coffre, enigme, porte et conservation des bonus.
-- Un sous-sol (Salle 3) avec bombe entierement fictive, 3 questions, sac / carte d'acces, porte de sortie.
-- Navigation en 3D avec camera a la premiere personne, souris, WASD, touches E et TAB.
-- Compteur par salle, progression, messages et ecran victoire / defaite.
-- Aucune texture ni modele externe requis : le decor est compose de formes raylib simples, modifiables plus tard.
+## Module
 
-## Fichiers
+Programmation orientée objet (POO) en C++.
 
-- `PartieB3D/ScenePartieB3D.h` : interface de la visualisation 3D, etat a afficher et actions envoyees au jeu.
-- `PartieB3D/ScenePartieB3D.cpp` : murs, sol, meubles, objets, camera et affichage des informations.
-- `PartieB3D/DemoPartieB3D.cpp` : main *uniquement pour les essais independants*. Il contient des regles **simplifiees pour la demonstration**, qui seront remplacees plus tard par vos classes POO.
-- `CMakeLists.txt` : permet de generer une solution Visual Studio 2022 en Debug x64 avec raylib.
-- `CONTRAT_INTEGRATION.md` : comment brancher la visualisation aux classes POO, sans toucher a la Partie A.
+## Présentation du projet
 
-## Ouvrir avec Visual Studio 2022
+The Abandoned Hotel est un jeu Escape Room en 3D développé en C++ avec la bibliothèque Raylib.
 
-1. Garder le dossier de la demo **en dehors du depot partage**, pour eviter un conflit avec le main du jeu commun.
-2. Installer si besoin les composants **Developpement Desktop en C++** et **outils CMake pour Windows** dans Visual Studio Installer.
-3. Ouvrir Visual Studio 2022, puis `Fichier > Ouvrir > Dossier` et choisir ce dossier.
-4. Visual Studio detecte `CMakeLists.txt` et configure le projet. Si raylib n'est pas installee, CMake essaie de la recuperer sur GitHub (connexion Internet necessaire).
-5. Selectionner la cible `DemoPartieB3D`, puis `Debug` et `x64`. Construire le projet.
-6. Lancer uniquement sur un ordinateur ou l'execution est autorisee. Si la strategie de securite Windows bloque le programme, **ne pas contourner la protection** : demander l'autorisation au responsable informatique ou essayer sur un poste autorise.
+Le joueur doit résoudre des énigmes, récupérer des objets et traverser trois salles pour réussir à s'échapper de l'hôtel abandonné avant la fin du temps imparti.
 
-Equivalent si CMake est disponible en ligne de commande dans le terminal developpeur Visual Studio 2022 :
+## Fonctionnalités du jeu
 
-```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Debug --target DemoPartieB3D
-```
+- Navigation dans un environnement 3D.
+- Trois salles avec différents défis.
+- Résolution de puzzles et d'énigmes.
+- Interaction avec les objets.
+- Gestion du temps et des bonus.
+- Gestion de l'inventaire.
+- Conditions de victoire et de défaite.
+- Possibilité de recommencer la partie.
 
-L'executable, apres compilation reussie, se trouve generalement dans `build/Debug/DemoPartieB3D.exe`.
+## Concepts de programmation orientée objet
 
-## Commandes
+- Classes et objets.
+- Encapsulation.
+- Constructeurs.
+- Héritage.
+- Polymorphisme.
+- Classes abstraites.
+- Relations entre les classes.
 
-- `W A S D` : avancer / reculer / se deplacer sur les cotes.
-- `Souris` : regarder autour.
-- `E` : interagir lorsque le message apparait au centre de l'ecran.
-- `1, 2, 3` : repondre a une question affichee.
-- `TAB` : liberer / reprendre la souris (clic gauche pour la reprendre egalement).
-- `SHIFT` : courir.
-- `R` : recommencer.
+## Classes principales
 
-## Limites importantes
+- Joueur
+- Jeu
+- Interface
+- ObjetInteractif
+- Salle
+- Salle1
+- Salle2
+- Salle3
+- Puzzle
+- Question
+- Sablier
+- Bombe
 
-- La demonstration n'utilise pas encore les *vraies* methodes de `Puzzle`, `Salle1`, `Salle2`, `Salle3`, `Question`, `Bombe`, `Sablier` : nous n'avons pas leurs fichiers sources dans cet environnement. L'integration se fera apres examen des signatures.
-- Les interactions raylib renvoient un `Action3D` ; le controle des regles du jeu doit rester dans vos classes POO.
-- La geometrie est un prototype simple avec limites de salle, sans moteur physique ni vraies collisions avec les meubles.
-- L'execution et le rendu n'ont pas pu etre verifies ici : raylib n'est pas installee dans l'environnement de generation. Une verification de syntaxe du C++ a ete faite avec des declarations de test, pas un test graphique reel.
-- Le jeu 3D de la binome ne doit pas etre ecrase. Une seule boucle de jeu et un seul `main()` doivent exister dans la version finale.
+## Technologies utilisées
 
-**Important pour GitHub :** le zip fourni ici n'a pas ete pushe dans votre depot. Il faut d'abord le tester en local et convenir du branchement avec votre binome.
+- C++
+- Raylib
+- Visual Studio 2022
+- Git et GitHub
+
+## Exécution du projet
+
+1. Télécharger ou cloner le dépôt GitHub.
+2. Ouvrir la solution The Abondoned Hotel.slnx avec Visual Studio.
+3. Vérifier que les dépendances nécessaires, notamment Raylib, sont disponibles.
+4. Sélectionner la configuration Debug et x64.
+5. Générer la solution.
+6. Lancer le jeu.
+
+## Commandes du jeu
+
+- Entrée : commencer.
+- Z, Q, S, D : déplacement.
+- Souris : regarder autour.
+- E : interagir avec les objets.
+- 1, 2, 3 : répondre aux questions.
+- I : afficher l'inventaire.
+- TAB : gérer le curseur.
+- SHIFT : courir.
+- R : recommencer.
+- Échap : quitter.
+
+## État du projet
+
+Version finale intégrée, compilée et testée sur Visual Studio.
+
+Une partie complète a été jouée avec succès jusqu'à l'écran de victoire.
