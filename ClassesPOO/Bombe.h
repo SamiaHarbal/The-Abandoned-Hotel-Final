@@ -1,5 +1,7 @@
-#ifndef BOMBE_H
-#define BOMBE_H
+#pragma once
+#include<iostream>
+#include<string>
+using namespace std;
 
 // Represente uniquement le defi fictif de la troisieme salle.
 // Le temps est gere par Sablier et Salle3.
@@ -28,4 +30,4 @@ public:
     void reinitialiser();
 };
 
-#endif
+

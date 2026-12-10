@@ -1,25 +1,21 @@
-#ifndef QUESTION_H
-#define QUESTION_H
-
+#pragma once
 #include <string>
-
-// Gere une question a reponse courte, independamment du puzzle.
+using namespace std;
 class Question
 {
 private:
-    std::string enonce;
-    std::string bonneReponse;
+    string enonce;
+    string bonneReponse;
     bool reussie;
 
 public:
     Question();
-    Question(const std::string& enonce, const std::string& bonneReponse);
+    Question(const string& enonce, const string& bonneReponse);
 
     void afficherQuestion() const;
-    // Compare exactement la reponse recue avec la reponse attendue.
-    bool verifierReponse(const std::string& reponse);
+    bool verifierReponse(const string& reponse);
     bool estReussie() const;
     void reinitialiser();
 };
 
-#endif
+

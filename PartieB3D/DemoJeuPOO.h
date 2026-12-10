@@ -5,13 +5,10 @@
 #include "Salle3.h"
 #include <algorithm>
 #include <string>
-
-// Adaptateur commun aux demonstrations native et Web.
-// EtatAffichage reste la structure de lecture du contrat de la Partie A.
+using namespace std;
 namespace hotel3d {
-
 struct QuestionTest {
-    std::string enonce;
+    string enonce;
     const char* choix[3]{};
     TypeAction source = TypeAction::Aucune;
 };
@@ -108,7 +105,7 @@ struct Demo {
         if (etat.victoire || etat.defaite || verifierTempsEcoule() || !questionOuverte) return;
         const TypeAction source = question.source;
         bool correct = false;
-        const std::string reponse = std::to_string(choix);
+        const string reponse = to_string(choix);
         if (source == TypeAction::DemanderIndice)
             correct = questionIndice.verifierReponse(reponse);
         else if (source == TypeAction::ResoudreEnigme)
@@ -270,7 +267,7 @@ struct Demo {
                  Color{181, 192, 197, 255});
     }
 };
-} // namespace
+} 
 
 using hotel3d::Demo;
 using hotel3d::SalleId;

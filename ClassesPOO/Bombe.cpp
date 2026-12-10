@@ -1,5 +1,5 @@
 #include "Bombe.h"
-
+#include<iostream>
 Bombe::Bombe()
     : nombreReponsesNecessaires(3), nombreBonnesReponses(0),
       defiCommence(false), defiPerdu(false)
@@ -36,6 +36,7 @@ bool Bombe::enregistrerBonneReponse()
 
 void Bombe::gererMauvaiseReponse()
 {
+
     // Une mauvaise reponse n'ajoute aucune penalite.
     // La progression est conservee et le joueur peut reessayer.
 }

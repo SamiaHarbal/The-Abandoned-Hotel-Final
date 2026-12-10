@@ -1,14 +1,13 @@
-#ifndef SALLE1_H
-#define SALLE1_H
+#pragma once
 #include "Salle.h"
 #include "Puzzle.h"
 #include <vector>
-
+using namespace std;
 class Salle1 : public Salle
 {
 private:
     Puzzle puzzle;
-    std::vector<int> piecesTrouvees;
+    vector<int> piecesTrouvees;
     bool commencee;
     bool puzzleAssemble;
     bool cleRecuperee;
@@ -26,4 +25,4 @@ public:
     bool bonusDisponible() const;
     bool peutTerminer() const override;
 };
-#endif
+

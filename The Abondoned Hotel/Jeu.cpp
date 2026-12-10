@@ -1,5 +1,5 @@
 #include "Jeu.h"
-
+#include<iostream>
 int Jeu::executer()
 {
     SetConfigFlags(FLAG_MSAA_4X_HINT);

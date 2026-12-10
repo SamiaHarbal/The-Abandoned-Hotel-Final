@@ -16,12 +16,12 @@ void Salle1::afficherInformations() const
 {
     Salle::afficherInformations();
     puzzle.afficherProgression();
-    std::cout << "Puzzle assemble : " << (puzzleAssemble ? "oui" : "non") << '\n';
+    cout << "Puzzle assemble : " << (puzzleAssemble ? "oui" : "non") << '\n';
 }
 bool Salle1::ramasserPiece(int identifiant)
 {
     if (!commencee || estTerminee() || identifiant < 1 || identifiant > 5
-        || std::find(piecesTrouvees.begin(), piecesTrouvees.end(), identifiant) != piecesTrouvees.end())
+        || find(piecesTrouvees.begin(), piecesTrouvees.end(), identifiant) != piecesTrouvees.end())
         return false;
     if (!puzzle.ajouterPiece())
         return false;
@@ -30,7 +30,6 @@ bool Salle1::ramasserPiece(int identifiant)
 }
 bool Salle1::assemblerPuzzle()
 {
-    // Puzzle gere la collecte ; Salle1 impose une action d'assemblage distincte.
     if (!commencee || estTerminee() || puzzleAssemble || !puzzle.estResolu())
         return false;
     puzzleAssemble = true;
@@ -45,7 +44,6 @@ bool Salle1::recupererCle()
     if (!cleDisponible() || estTerminee())
         return false;
     cleRecuperee = true;
-    // Le bonus est memorise au moment de la recuperation de la cle.
     bonusObtenu = !tempsEcoule();
     terminer();
     return true;

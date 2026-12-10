@@ -1,5 +1,7 @@
-#ifndef PUZZLE_H
-#define PUZZLE_H
+#pragma once
+#include<iostream>
+#include<string>
+using namespace std;
 
 // Represente le puzzle a pieces de la premiere salle.
 class Puzzle
@@ -26,4 +28,4 @@ public:
     void reinitialiser();
 };
 
-#endif
+

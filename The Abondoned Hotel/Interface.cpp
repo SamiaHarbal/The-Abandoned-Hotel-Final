@@ -2,16 +2,17 @@
 #include "Joueur.h"
 #include <algorithm>
 #include <utility>
+#include<iostream>
 namespace {
 Rectangle boutonSalle(int index){return {100,float(400+index*55),920,44};}
 }
 Interface::Interface() = default;
 Interface::~Interface() = default;
-void Interface::actualiser(float dt) { tempsMessage = std::max(0.0f, tempsMessage - dt); }
+void Interface::actualiser(float dt) { tempsMessage = max(0.0f, tempsMessage - dt); }
 void Interface::afficherMessage(std::string texte, float duree)
 {
-    message = std::move(texte);
-    tempsMessage = std::max(0.0f, duree);
+    message = move(texte);
+    tempsMessage = max(0.0f, duree);
 }
 void Interface::basculerInventaire() { inventaireVisible = !inventaireVisible; }
 void Interface::dessinerMenu(bool partieCommencee) const
@@ -24,12 +25,12 @@ void Interface::dessinerMenu(bool partieCommencee) const
         DrawText("Cliquez dans cette fenetre, puis appuyez sur ENTREE", 100, 340, 20, GOLD);
     DrawText("TAB : curseur | I : inventaire | R : recommencer", 100, 440, 20, GOLD);
 }
-int Interface::choisirSallePartieB(const std::vector<int>& touches) const
+int Interface::choisirSallePartieB(const vector<int>& touches) const
 {
     const int touchesClavier[]={KEY_ONE,KEY_TWO,KEY_THREE};
     const int touchesPave[]={KEY_KP_1,KEY_KP_2,KEY_KP_3};
     for(int i=0;i<3;++i){
-        auto pressee=[&](int key){return IsKeyPressed(key)||std::find(touches.begin(),touches.end(),key)!=touches.end();};
+        auto pressee=[&](int key){return IsKeyPressed(key)||find(touches.begin(),touches.end(),key)!=touches.end();};
         if(pressee(touchesClavier[i])||pressee(touchesPave[i]))return i+1;
         if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
             const auto p=GetMousePosition();const auto r=boutonSalle(i);
@@ -38,7 +39,7 @@ int Interface::choisirSallePartieB(const std::vector<int>& touches) const
     }
     return 0;
 }
-void Interface::dessinerInformations(const Joueur& joueur, bool capture, const std::string& interaction) const
+void Interface::dessinerInformations(const Joueur& joueur, bool capture, const string& interaction) const
 {
     DrawRectangle(0, 0, GetScreenWidth(), 100, Fade(BLACK, 0.7f));
     DrawText("THE ABANDONED HOTEL", 20, 12, 26, RAYWHITE);
@@ -72,7 +73,7 @@ void Interface::dessinerInventaire(const Joueur& joueur) const
 }
 
 
-void Interface::dessinerDiagnostic(const std::string& texte) const
+void Interface::dessinerDiagnostic(const string& texte) const
 {
     DrawRectangle(0, GetScreenHeight() - 160, GetScreenWidth(), 160, Fade(BLACK, 0.9f));
     DrawText(texte.c_str(), 12, GetScreenHeight() - 150, 16, LIME);

@@ -3,21 +3,21 @@
 #include <functional>
 #include <string>
 #include <vector>
-
+using namespace std;
 class Joueur
 {
 public:
     Joueur();
     ~Joueur();
-    void actualiser(float deltaTime, const std::function<bool(Vector3)>& positionLibre = {});
+    void actualiser(float deltaTime, const function<bool(Vector3)>& positionLibre = {});
     void reinitialiserSouris();
     void placerDansSalle(Vector3 position, float orientation = 0.0f);
     const Camera3D& getCamera() const;
     const Vector3& getPosition() const;
-    const std::vector<std::string>& getInventaire() const;
-    bool possedeObjet(const std::string& id) const;
-    bool ajouterObjet(const std::string& id);
-    bool retirerObjet(const std::string& id);
+    const vector<string>& getInventaire() const;
+    bool possedeObjet(const string& id) const;
+    bool ajouterObjet(const string& id);
+    bool retirerObjet(const string& id);
     int getBonus() const;
     void ajouterBonus(int valeur);
     bool consommerBonus();
@@ -26,7 +26,7 @@ private:
     bool ignorerProchainDeltaSouris = true;
     float yaw = 0.0f;
     float pitch = 0.0f;
-    std::vector<std::string> inventaire;
+    vector<string> inventaire;
     int bonus = 0;
 };
 

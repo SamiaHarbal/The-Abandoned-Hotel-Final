@@ -4,20 +4,21 @@
 #include <cmath>
 #include <algorithm>
 #include <string>
+using namespace std;
 namespace hotel3d {
 namespace {
 Vector3 v(float x,float y,float z) { return {x,y,z}; }
 Color c(int r,int g,int b) { return {static_cast<unsigned char>(r),static_cast<unsigned char>(g),static_cast<unsigned char>(b),255}; }
 float noise(int x,int y) { unsigned int h = static_cast<unsigned int>(x)*374761393u+static_cast<unsigned int>(y)*668265263u+917u; h=(h^(h>>13))*1274126177u; return (h&65535)/65535.0f; }
-std::string asset(const char* name) {
-    std::string relative=std::string("assets/reception/shaders/")+name;
+string asset(const char* name) {
+    string relative=string("assets/reception/shaders/")+name;
     if (FileExists(relative.c_str())) return relative;
-    return std::string(GetApplicationDirectory())+relative;
+    return string(GetApplicationDirectory())+relative;
 }
 }
 void ReceptionDecor::load() {
     if (cube_.meshCount || !IsWindowReady()) return;
-    // Deterministic original materials, no external images or licensing dependency.
+ 
     for(int m=0;m<8;++m) {
         Image im=GenImageColor(512,512,WHITE);
         auto* pixels=static_cast<Color*>(im.data);
@@ -41,7 +42,6 @@ void ReceptionDecor::load() {
 }
 void ReceptionDecor::release() {
     if (!cube_.meshCount) return;
-    // Model owns mesh/material arrays; textures and custom shader are owned here.
     UnloadModel(cube_); cube_={};
     for(auto& t:textures_) { UnloadTexture(t); t={}; }
     UnloadShader(shader_); shader_={};
@@ -60,7 +60,6 @@ void ReceptionDecor::table(float x,float z,float top) const {
     box(v(x,top-0.20f,z+0.45f),v(0.19f,0.035f,0.035f),4,c(165,129,57));
 }
 void ReceptionDecor::chair(float x,float z,float angle) const {
-    // Local points rotated so both armchairs face the lobby.
     auto part=[&](float a,float b,float d,Vector3 s,int m,Color tint) {
         Vector3 p=v(x+a*std::cos(angle)+d*std::sin(angle),b,z-a*std::sin(angle)+d*std::cos(angle));
         if (!cube_.meshCount) return;
@@ -88,8 +87,8 @@ void ReceptionDecor::picture(float x,float z,float angle) const {
     if (!cube_.meshCount) return;
     float side=x<0?-1.0f:1.0f;
     auto part=[&](float depth,float y,float dz,Vector3 size,int m,Color tint) {
-        Vector3 p=v(x-side*depth,2.05f+y*std::cos(angle)-dz*std::sin(angle),
-                    z+y*std::sin(angle)+dz*std::cos(angle));
+        Vector3 p=v(x-side*depth,2.05f+y*std::cos(angle)-dz*sin(angle),
+                    z+y*sin(angle)+dz*std::cos(angle));
         SetShaderValue(shader_,materialLocation_,&m,SHADER_UNIFORM_INT);
         cube_.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture=textures_[m];
         DrawModelEx(cube_,p,v(1,0,0),angle*RAD2DEG,size,tint);
@@ -109,13 +108,12 @@ void ReceptionDecor::paper(float x,float y,float z,float angle) const {
     DrawModelEx(cube_,v(x,y,z),v(0,1,0),angle*RAD2DEG,v(0.30f,0.004f,0.40f),c(193,179,140));
 }
 void ReceptionDecor::accessories() const {
-    // Black rotary telephone: base, dial, cradle and curved-looking receiver.
     box(v(-0.85f,1.47f,-1.05f),v(0.55f,0.12f,0.42f),0,c(35,36,32));
     DrawCylinder(v(-0.85f,1.535f,-0.96f),0.125f,0.125f,0.018f,32,c(116,98,62));
     DrawCylinder(v(-0.85f,1.555f,-0.96f),0.067f,0.067f,0.012f,24,c(35,36,32));
     for(int i=0;i<10;++i) {
         float a=i*0.6283185f;
-        DrawSphere(v(-0.85f+std::cos(a)*0.094f,1.562f,-0.96f+std::sin(a)*0.094f),0.018f,c(26,25,22));
+        DrawSphere(v(-0.85f+std::cos(a)*0.094f,1.562f,-0.96f+sin(a)*0.094f),0.018f,c(26,25,22));
     }
     for(int s:{-1,1}) {
         box(v(-0.85f+s*0.19f,1.61f,-1.18f),v(0.055f,0.20f,0.06f),0,c(48,46,38));
@@ -124,7 +122,6 @@ void ReceptionDecor::accessories() const {
     box(v(-0.85f,1.74f,-1.18f),v(0.43f,0.075f,0.09f),0,c(35,36,32));
     for(int i=0;i<20;++i)
         DrawSphere(v(-0.47f+std::sin(i*1.9f)*0.025f,1.43f,-1.14f+i*0.022f),0.015f,c(31,29,24));
-    // Tarnished service bell and loose hotel stationery.
     DrawCylinder(v(-2.65f,1.425f,-0.75f),0.14f,0.16f,0.045f,32,c(77,68,45));
     DrawSphere(v(-2.65f,1.46f,-0.75f),0.11f,c(158,127,63));
     DrawCylinder(v(-2.65f,1.56f,-0.75f),0.028f,0.025f,0.04f,16,c(168,137,74));
@@ -133,16 +130,14 @@ void ReceptionDecor::accessories() const {
     paper(-3.72f,1.416f,-0.63f,-0.19f);
     paper(-1.43f,1.416f,-0.64f,0.13f);
     paper(-1.18f,1.421f,-0.70f,-0.08f);
-    // Dust on the receiver, chipped Bakelite corners, pen and register spine.
     box(v(-0.86f,1.780f,-1.18f),v(0.27f,0.006f,0.052f),4,c(89,80,61));
     box(v(-1.105f,1.502f,-0.88f),v(0.025f,0.015f,0.07f),4,c(103,91,66));
     box(v(-3.60f,1.503f,-1.05f),v(0.018f,0.016f,0.38f),0,c(67,58,40));
     box(v(-3.24f,1.512f,-0.97f),v(0.32f,0.018f,0.018f),0,c(54,49,33));
     box(v(-3.42f,1.511f,-0.97f),v(0.04f,0.018f,0.02f),4,c(121,100,58));
-    // Small residue beneath the bell and curled stationery corners.
     box(v(-2.73f,1.415f,-0.76f),v(0.37f,0.005f,0.27f),0,c(91,77,50));
     box(v(-3.86f,1.427f,-0.80f),v(0.055f,0.019f,0.045f),7,c(172,157,119));
-    // Damaged wall plaster and hanging wallpaper edges: thin layers, no new collision.
+ 
     for(int s:{-1,1}) {
         for(int i=0;i<6;++i) {
             float z=-6.8f+i*2.45f+(noise(i,s+8)-0.5f)*0.46f;
@@ -150,16 +145,14 @@ void ReceptionDecor::accessories() const {
             box(v(s*6.934f,1.32f+noise(i,3)*0.55f,z+0.06f),v(0.038f,0.16f,0.14f),1,c(113,104,79));
         }
     }
-    // Cracked patches on chair cushions, exposed pale stuffing.
     for(int s:{-1,1})
         box(v(s<0?-5.32f:5.06f,0.786f,s<0?3.72f:2.77f),v(0.20f,0.012f,0.085f),4,c(137,126,98));
-    // Irregular accumulated plaster and grit against the skirting, away from pickups.
+  
     for(int i=0;i<26;++i) {
         float x=i%2==0?-6.57f:6.62f;
         float z=-6.7f+noise(i,117)*13.4f;
         box(v(x+noise(i,16)*0.15f,0.13f,z),v(0.10f+noise(i,12)*0.13f,0.025f,0.055f+noise(i,22)*0.08f),5,c(151,139,106));
     }
-    // Floor grit, small plaster chips and frayed carpet edges.
     for(int i=0;i<40;++i) {
         float x=(noise(i,23)-0.5f)*12.5f, z=(noise(i,31)-0.5f)*14;
         box(v(x,0.125f,z),v(0.025f+noise(i,1)*0.045f,0.024f,0.04f),5,c(154,142,112));
@@ -169,7 +162,7 @@ void ReceptionDecor::accessories() const {
         box(v(-1.71f-noise(i,7)*0.045f,0.122f,z),v(0.08f,0.008f,0.012f),6,c(166,145,112));
         box(v(1.71f+noise(i,5)*0.045f,0.122f,z),v(0.08f,0.008f,0.012f),6,c(166,145,112));
     }
-    // A dim, aged ceiling pendant: cage, chain and warm bulb.
+   
     box(v(0,3.05f,3.8f),v(0.025f,0.40f,0.025f),0,c(62,56,42));
     DrawCylinder(v(0,2.78f,3.8f),0.32f,0.40f,0.12f,24,c(81,71,49));
     DrawSphere(v(0,2.75f,3.8f),0.10f,c(178,139,73));
@@ -191,7 +184,6 @@ void ReceptionDecor::draw(Vector3 eye) const {
         box(v(0,3.18f,side*7.87f),v(14,0.18f,0.20f),4,c(159,151,122));
         for(int i=-7;i<=7;++i) box(v(side*6.86f,0.53f,static_cast<float>(i)),v(0.05f,0.80f,0.045f),0,c(79,75,59));
     }
-    // Original counter footprint, now panelled with a stone cap and brass trims.
     box(v(-2,0.65f,-1.05f),v(5,1.28f,1.3f),0,c(133,100,67));
     box(v(-2,1.34f,-1.05f),v(5.3f,0.14f,1.55f),4,c(108,113,103));
     box(v(-2,0.19f,-0.36f),v(5.08f,0.18f,0.09f),0,c(83,65,47));
@@ -201,32 +193,32 @@ void ReceptionDecor::draw(Vector3 eye) const {
         for(int s:{-1,1}) box(v(x+s*0.43f,0.72f,-0.35f),v(0.035f,0.87f,0.045f),4,c(149,116,59));
     }
     lamp(-2,2.23f,-1.05f);
-    // Separate supports: top stays below each fixed interactive object's bottom.
+   
     table(-4.7f,1.9f,1.07f); table(4.7f,1.5f,1.05f);
     table(-4.5f,-3.6f,1.15f); table(4.5f,-4.8f,1.13f);
     table(0,-2.8f,1.13f); table(0,-4.5f,1.09f);
     table(5.1f,4.45f,1.0f);
     chair(-5.38f,3.82f,-0.23f); chair(5.16f,2.86f,0.64f);
-    // Door and jambs preserve the existing exit and its interaction point.
+  
     box(v(0,1.35f,-7.87f),v(1.9f,2.65f,0.13f),0,c(135,106,74));
     for(int s:{-1,1}) box(v(s*1.02f,1.38f,-7.72f),v(0.16f,2.8f,0.23f),0,c(85,75,58));
     box(v(0,2.79f,-7.72f),v(2.2f,0.17f,0.23f),0,c(113,97,69));
     for(float y:{0.75f,1.95f}) box(v(0,y,-7.77f),v(1.48f,0.9f,0.06f),0,c(108,83,58));
     DrawSphere(v(0.68f,1.3f,-7.65f),0.08f,c(194,153,73));
-    // Framed original abstract landscapes, recesses and wall-mounted lamps.
+   
     for(int s:{-1,1}) {
         float x=s*6.83f;
         picture(x,s<0?-3.22f:-2.94f,s<0?-0.083f:0.035f);
         picture(x,s<0?1.54f:1.89f,s<0?0.025f:-0.062f);
         lamp(s*5.8f,2.5f,s<0?2.0f:-4.5f);
     }
-    // Key rack behind reception, numbered slots suggested by brass plates.
+    
     box(v(-3.5f,2.0f,-7.8f),v(2.3f,1.3f,0.20f),0,c(94,75,49));
     for(int row=0;row<3;++row) for(int col=0;col<6;++col) {
         box(v(-4.42f+col*0.36f,1.56f+row*0.39f,-7.66f),v(0.29f,0.30f,0.05f),0,c(43,42,35));
         box(v(-4.42f+col*0.36f,1.64f+row*0.39f,-7.62f),v(0.14f,0.045f,0.02f),4,c(165,136,73));
     }
-    // Clock, ceiling beams, old carpet and scattered paper confined to floor level.
+   
     DrawCylinderEx(v(3.3f,2.55f,-7.87f),v(3.3f,2.55f,-7.70f),0.39f,0.39f,40,c(121,92,54));
     DrawCylinderEx(v(3.3f,2.55f,-7.69f),v(3.3f,2.55f,-7.67f),0.33f,0.33f,40,c(194,183,147));
     box(v(3.3f,2.66f,-7.64f),v(0.025f,0.23f,0.02f),0,c(35,37,33));
@@ -239,7 +231,6 @@ void ReceptionDecor::draw(Vector3 eye) const {
         box(v(x,0.128f,z),v(0.13f+noise(i,4)*0.17f,0.008f,0.22f),7,c(177,166,137));
     }
     accessories();
-    // Guest register and a closed suitcase, purely decorative.
     box(v(-3.3f,1.45f,-1.05f),v(0.65f,0.07f,0.44f),3,c(102,105,79));
     box(v(-3.3f,1.49f,-1.05f),v(0.59f,0.015f,0.39f),7,c(219,203,165));
     box(v(5.9f,0.34f,5.7f),v(1.03f,0.43f,0.67f),3,c(110,100,74));

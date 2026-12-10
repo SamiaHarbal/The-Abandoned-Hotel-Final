@@ -1,10 +1,9 @@
 #include "Salle3.h"
 #include <iostream>
 
-std::vector<Question> Salle3::creerQuestionsExemple()
+vector<Question> Salle3::creerQuestionsExemple()
 {
-    // Questions de demonstration. Le constructeur parametre accepte aussi
-    // les futures questions de droit marocain, une fois leur contenu valide.
+  
     return {
         Question("Combien de jours compte une semaine ? (chiffre)", "7"),
         Question("Combien de mois compte une annee ? (chiffres)", "12"),
@@ -15,7 +14,7 @@ Salle3::Salle3(bool bonusSalle1, bool bonusSalle2, int dureeSecondes)
     : Salle3(creerQuestionsExemple(), bonusSalle1, bonusSalle2, dureeSecondes)
 {
 }
-Salle3::Salle3(const std::vector<Question>& questions, bool bonusSalle1,
+Salle3::Salle3(const vector<Question>& questions, bool bonusSalle1,
                bool bonusSalle2, int dureeSecondes)
     : Salle(3, "Le defi final", dureeSecondes),
       questions(questions.empty() ? creerQuestionsExemple() : questions),
@@ -37,8 +36,8 @@ void Salle3::demarrer()
 void Salle3::afficherInformations() const
 {
     Salle::afficherInformations();
-    std::cout << "Bombe desamorcee : " << (bombeDesamorcee() ? "oui" : "non") << '\n';
-    std::cout << "Defi perdu : " << (estPerdue() ? "oui" : "non") << '\n';
+    cout << "Bombe desamorcee : " << (bombeDesamorcee() ? "oui" : "non") << '\n';
+    cout << "Defi perdu : " << (estPerdue() ? "oui" : "non") << '\n';
 }
 bool Salle3::afficherQuestion(int numero) const
 {
@@ -81,12 +80,11 @@ bool Salle3::utiliserBonusSalle2()
     bonusSalle2Utilise = true;
     return true;
 }
-std::string Salle3::getIndiceBonusSalle1() const
+string Salle3::getIndiceBonusSalle1() const
 {
-    // Indices generaux compatibles avec les questions personnalisees.
     return bonusSalle1Utilise ? "Respectez exactement le format demande : chiffres, espaces et majuscules." : "";
 }
-std::string Salle3::getIndiceBonusSalle2() const
+string Salle3::getIndiceBonusSalle2() const
 {
     return bonusSalle2Utilise ? "Vous pouvez reessayer sans perdre vos bonnes reponses ; traitez d'abord les questions faciles." : "";
 }

@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include "raylib.h"
 #include <array>
+using namespace std;
 namespace hotel3d {
-// Owns GPU resources; construct after InitWindow, release before CloseWindow.
 class ReceptionDecor {
-    std::array<Texture2D, 8> textures_{};
+    array<Texture2D, 8> textures_{};
     Model cube_{};
     Shader shader_{};
     int eyeLocation_ = -1;

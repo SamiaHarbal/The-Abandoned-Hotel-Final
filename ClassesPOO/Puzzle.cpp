@@ -47,7 +47,7 @@ bool Puzzle::estResolu() const
 
 void Puzzle::afficherProgression() const
 {
-    std::cout << "Pieces trouvees : " << nombrePiecesTrouvees
+    cout << "Pieces trouvees : " << nombrePiecesTrouvees
               << " / " << nombrePiecesNecessaires << '\n';
 }
 

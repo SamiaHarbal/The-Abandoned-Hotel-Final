@@ -19,7 +19,7 @@ void Salle2::demarrer()
 void Salle2::afficherInformations() const
 {
     Salle::afficherInformations();
-    std::cout << "Objets trouves : " << objetsTrouves.size() << " / 2\n";
+    cout << "Objets trouves : " << objetsTrouves.size() << " / 2\n";
     for (const Question& enigme : enigmes)
         enigme.afficherQuestion();
 }
@@ -30,7 +30,7 @@ bool Salle2::afficherEnigme(int numero) const
     enigmes[numero - 1].afficherQuestion();
     return true;
 }
-bool Salle2::repondreEnigme(int numero, const std::string& reponse)
+bool Salle2::repondreEnigme(int numero, const string& reponse)
 {
     if (!commencee || estTerminee() || numero < 1 || numero > static_cast<int>(enigmes.size()))
         return false;
@@ -42,7 +42,7 @@ bool Salle2::repondreEnigme(int numero, const std::string& reponse)
 bool Salle2::ramasserObjet(int identifiant)
 {
     if (!commencee || estTerminee() || identifiant < 1 || identifiant > 2
-        || std::find(objetsTrouves.begin(), objetsTrouves.end(), identifiant) != objetsTrouves.end())
+        || find(objetsTrouves.begin(), objetsTrouves.end(), identifiant) != objetsTrouves.end())
         return false;
     objetsTrouves.push_back(identifiant);
     return true;
@@ -54,7 +54,7 @@ bool Salle2::utiliserBonus()
     bonusSalle1Utilise = true;
     return true;
 }
-std::string Salle2::getIndiceBonus() const
+string Salle2::getIndiceBonus() const
 {
     return bonusSalle1Utilise ? "La suite augmente de deux a chaque nombre." : "";
 }

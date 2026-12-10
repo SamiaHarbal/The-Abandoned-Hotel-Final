@@ -2,6 +2,7 @@
 #include <raylib.h>
 #include <functional>
 #include <string>
+using namespace std;
 class Joueur;
 
 enum class TypeObjet { Cle, Indice, Bonus, Mecanisme };
@@ -9,10 +10,10 @@ enum class TypeObjet { Cle, Indice, Bonus, Mecanisme };
 class ObjetInteractif
 {
 public:
-    using Action = std::function<bool(Joueur&)>;
-    ObjetInteractif(std::string identifiant, TypeObjet type, Vector3 position, Action action = {});
+    using Action = function<bool(Joueur&)>;
+    ObjetInteractif(string identifiant, TypeObjet type, Vector3 position, Action action = {});
     ~ObjetInteractif();
-    const std::string& getIdentifiant() const;
+    const string& getIdentifiant() const;
     TypeObjet getType() const;
     const Vector3& getPosition() const;
     bool estActif() const;
@@ -20,7 +21,7 @@ public:
     bool interagir(Joueur& joueur);
     void dessiner() const;
 private:
-    std::string identifiant;
+    string identifiant;
     TypeObjet type;
     Vector3 position;
     Action action;

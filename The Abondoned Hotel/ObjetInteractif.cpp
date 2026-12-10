@@ -2,14 +2,14 @@
 #include "Joueur.h"
 #include <utility>
 #include <stdexcept>
-
-ObjetInteractif::ObjetInteractif(std::string id, TypeObjet typeObjet, Vector3 emplacement, Action interaction)
-    : identifiant(std::move(id)), type(typeObjet), position(emplacement), action(std::move(interaction))
+#include<iostream>
+ObjetInteractif::ObjetInteractif(string id, TypeObjet typeObjet, Vector3 emplacement, Action interaction)
+    : identifiant(move(id)), type(typeObjet), position(emplacement), action(move(interaction))
 {
-    if (identifiant.empty()) throw std::invalid_argument("Identifiant vide");
+    if (identifiant.empty()) throw invalid_argument("Identifiant vide");
 }
 ObjetInteractif::~ObjetInteractif() = default;
-const std::string& ObjetInteractif::getIdentifiant() const { return identifiant; }
+const string& ObjetInteractif::getIdentifiant() const { return identifiant; }
 TypeObjet ObjetInteractif::getType() const { return type; }
 const Vector3& ObjetInteractif::getPosition() const { return position; }
 bool ObjetInteractif::estActif() const { return actif; }

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
-
+using namespace std;
 namespace hotel3d {
 
 void dessinerChambre13Decor();
@@ -29,7 +29,7 @@ void meuble(Vector3 p, Vector3 taille, Color couleur) {
     DrawCubeV(p, taille, couleur);
     DrawCubeWiresV(p, taille, C(21, 24, 27));
 }
-} // namespace
+}
 
 ScenePartieB3D::ScenePartieB3D() { entrerDansSalle(SalleId::Reception); }
 
@@ -83,19 +83,19 @@ void ScenePartieB3D::deplacerCamera(float dt) {
         const float longueur = std::sqrt(avance*avance + cote*cote);
         if (longueur > 0.0f) { avance /= longueur; cote /= longueur; }
         const float vitesse = IsKeyDown(KEY_LEFT_SHIFT) ? 5.0f : 3.2f;
-        camera_.position.x += (std::sin(orientation_)*avance + std::cos(orientation_)*cote)*vitesse*dt;
-        camera_.position.z += (-std::cos(orientation_)*avance + std::sin(orientation_)*cote)*vitesse*dt;
+        camera_.position.x += (sin(orientation_)*avance + cos(orientation_)*cote)*vitesse*dt;
+        camera_.position.z += (-cos(orientation_)*avance + sin(orientation_)*cote)*vitesse*dt;
         // Limite simple aux murs de la salle. Pas de moteur de collision externe.
-        camera_.position.x = std::clamp(camera_.position.x, -6.25f, 6.25f);
-        camera_.position.z = std::clamp(camera_.position.z, -7.1f, 7.1f);
+        camera_.position.x = clamp(camera_.position.x, -6.25f, 6.25f);
+        camera_.position.z = clamp(camera_.position.z, -7.1f, 7.1f);
     }
-    camera_.target = V(camera_.position.x + std::sin(orientation_)*std::cos(inclinaison_),
-                       camera_.position.y + std::sin(inclinaison_),
-                       camera_.position.z - std::cos(orientation_)*std::cos(inclinaison_));
+    camera_.target = V(camera_.position.x + sin(orientation_)*cos(inclinaison_),
+                       camera_.position.y + sin(inclinaison_),
+                       camera_.position.z - cos(orientation_)*cos(inclinaison_));
 }
 
 void ScenePartieB3D::ajouterObjets(const EtatAffichage& etat,
-                                   std::array<Objet3D, 10>& objets, int& taille) const {
+                                   array<Objet3D, 10>& objets, int& taille) const {
     auto ajouter = [&](TypeAction type, int indice, Vector3 p, const char* nom, Color col) {
         if (taille < static_cast<int>(objets.size())) objets[taille++] = Objet3D{type, indice, p, nom, col};
     };
@@ -160,7 +160,7 @@ void ScenePartieB3D::choisirCible(const EtatAffichage& etat, const Camera3D& cam
 void ScenePartieB3D::actualiser(float dt, const EtatAffichage& etat) {
     if (etat.salle != salleAffichee_) entrerDansSalle(etat.salle);
     if (!interactionBloquee_ && !etat.victoire && !etat.defaite)
-        deplacerCamera(std::clamp(dt, 0.0f, 0.08f));
+        deplacerCamera(clamp(dt, 0.0f, 0.08f));
     actualiser(etat, camera_, IsKeyPressed(KEY_E) && sourisCapturee_);
 }
 
@@ -234,7 +234,7 @@ void ScenePartieB3D::dessinerPiece(const EtatAffichage& etat, const Camera3D& ca
 }
 
 void ScenePartieB3D::dessinerObjets(const EtatAffichage& etat) const {
-    std::array<Objet3D, 10> objets{};
+    array<Objet3D, 10> objets{};
     int taille = 0;
     ajouterObjets(etat, objets, taille);
     for (int i = 0; i < taille; ++i) {
@@ -303,7 +303,7 @@ void ScenePartieB3D::dessinerInterface(const EtatAffichage& etat) const {
     DrawLine(largeur/2-8, hauteur/2, largeur/2+8, hauteur/2, C(233, 218, 171));
     DrawLine(largeur/2, hauteur/2-8, largeur/2, hauteur/2+8, C(233, 218, 171));
     if (cibleValide_ && !interactionBloquee_ && !etat.victoire && !etat.defaite) {
-        const int w = std::min(largeur-40, 520);
+        const int w = min(largeur-40, 520);
         DrawRectangle((largeur-w)/2, hauteur/2+36, w, 40, Fade(BLACK, 0.82f));
         DrawText(TextFormat("[E] %s", nomCible_.c_str()), (largeur-w)/2+16,
                  hauteur/2+46, 18, C(249, 226, 164));
@@ -326,4 +326,4 @@ void ScenePartieB3D::dessiner(const EtatAffichage& etat, const Camera3D& camera)
 
 void ScenePartieB3D::libererRessources() { reception_.release(); }
 
-} // namespace hotel3d
+} 

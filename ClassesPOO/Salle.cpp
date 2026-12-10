@@ -19,8 +19,8 @@ void Salle::demarrer()
 
 void Salle::afficherInformations() const
 {
-    std::cout << "Salle " << numero << " : " << nom << '\n';
-    std::cout << "Etat : " << (terminee ? "Terminee" : "Non terminee") << '\n';
+    cout << "Salle " << numero << " : " << nom << '\n';
+    cout << "Etat : " << (terminee ? "Terminee" : "Non terminee") << '\n';
     sablier.afficherTempsRestant();
 }
 
@@ -44,7 +44,7 @@ int Salle::getNumero() const
     return numero;
 }
 
-const std::string& Salle::getNom() const
+const string& Salle::getNom() const
 {
     return nom;
 }

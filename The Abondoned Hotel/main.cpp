@@ -1,3 +1,4 @@
+#include<iostream>
 #include "Jeu.h"
 
 int main()

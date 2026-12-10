@@ -1,15 +1,13 @@
-#ifndef SALLE_H
-#define SALLE_H
-
+#pragma once
 #include <string>
 #include "Sablier.h"
-
+using namespace std;
 // Classe mere abstraite des trois salles du jeu.
 class Salle
 {
 private:
     int numero;
-    std::string nom;
+    string nom;
     bool terminee;
     Sablier sablier;
 
@@ -35,10 +33,10 @@ public:
     bool tempsEcoule() const;
 
     int getNumero() const;
-    const std::string& getNom() const;
+    const string& getNom() const;
 
     // Chaque salle doit definir ses propres conditions de reussite.
     virtual bool peutTerminer() const = 0;
 };
 
-#endif
+

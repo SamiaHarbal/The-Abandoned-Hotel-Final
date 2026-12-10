@@ -5,8 +5,6 @@
 #include <array>
 #include <string>
 
-// PARTIE B : affichage et interactions 3D uniquement.
-// Les regles du jeu restent dans vos classes POO existantes.
 namespace hotel3d {
 
 enum class SalleId { Reception, Chambre13, SousSol };
@@ -31,7 +29,7 @@ struct Action3D {
 struct EtatAffichage {
     SalleId salle = SalleId::Reception;
     int secondesRestantes = 180;
-    std::array<bool, 5> piecesRecuperees{};
+    array<bool, 5> piecesRecuperees{};
     int piecesTrouvees = 0;
     bool cleVisible = false;
     bool cleRecuperee = false;
@@ -45,7 +43,7 @@ struct EtatAffichage {
     bool carteRecuperee = false;
     bool victoire = false;
     bool defaite = false;
-    std::string message = "Explorez la salle.";
+    string message = "Explorez la salle.";
 };
 
 class ScenePartieB3D {
@@ -66,7 +64,7 @@ private:
     bool sourisCapturee_ = false;
     bool interactionBloquee_ = false;
     Action3D prochaineAction_{};
-    std::string nomCible_;
+    string nomCible_;
     Vector3 positionCible_{};
     bool cibleValide_ = false;
 
@@ -75,7 +73,7 @@ private:
     void dessinerPiece(const EtatAffichage& etat, const Camera3D& camera) const;
     void dessinerObjets(const EtatAffichage& etat) const;
     void dessinerInterface(const EtatAffichage& etat) const;
-    void ajouterObjets(const EtatAffichage& etat, std::array<Objet3D, 10>& objets, int& taille) const;
+    void ajouterObjets(const EtatAffichage& etat, array<Objet3D, 10>& objets, int& taille) const;
 
 public:
     ScenePartieB3D();
@@ -90,4 +88,4 @@ public:
     void libererRessources();
 };
 
-} // namespace hotel3d
+} 
